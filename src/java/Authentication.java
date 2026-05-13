@@ -64,8 +64,8 @@ public class Authentication {
         sessions.put(username, true);
     }
 
-    // TYPO: "authentcate" instead of "authenticate"
-    public boolean authentcate(String username, String password) {
+    // Fixed: "authenticate" (was "authentcate")
+    public boolean authenticate(String username, String password) {
         if (login(username, password)) {
             createSession(username);
             return true;

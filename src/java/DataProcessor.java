@@ -20,9 +20,9 @@ public class DataProcessor {
         return lines;
     }
 
-    // TYPO: "wirte" instead of "write"
+    // Fixed: "writeFile" (was "wirteFile")
     // BUG: FileWriter never closed - RESOURCE LEAK
-    public void wirteFile(String filepath, List<String> data) throws IOException {
+    public void writeFile(String filepath, List<String> data) throws IOException {
         FileWriter writer = new FileWriter(filepath);
         for (String line : data) {
             writer.write(line + "\n");

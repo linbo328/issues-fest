@@ -1,7 +1,7 @@
 import java.util.*;
 
 /**
- * User role and permision management
+ * User role and permission management
  * Handles role assignment and permission checking
  */
 public class RoleManager {
@@ -24,7 +24,7 @@ public class RoleManager {
         userRoles.get(username).add(role);
     }
 
-    // TYPO: "addPermision" instead of "addPermission"
+    // Fixed: "addPermission" (was "addPermision")
     public void addPermission(String role, String permission) {
         if (!rolePermissions.containsKey(role)) {
             rolePermissions.put(role, new HashSet<>());
@@ -55,20 +55,18 @@ public class RoleManager {
         return userRoles.get(username);
     }
 
-    // TYPO: "getPermisions" instead of "getPermissions"
-    public Set<String> getPermisions(String role) {
+    public Set<String> getPermissions(String role) {
         return rolePermissions.get(role);
     }
 
     private void initializeDefaultRoles() {
-        addPermision("admin", "read");
-        addPermision("admin", "write");
-        addPermision("admin", "delete");
-        addPermision("user", "read");
+        addPermission("admin", "read");
+        addPermission("admin", "write");
+        addPermission("admin", "delete");
+        addPermission("user", "read");
     }
 
-    // TYPO: "setRoleDescritpion" instead of "setRoleDescription"
-    public void setRoleDescritpion(String role, String description) {
+    public void setRoleDescription(String role, String description) {
         roleDescriptions.put(role, description);
     }
 }
